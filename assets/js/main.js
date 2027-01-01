@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const LANGS = ["en", "de", "fr", "it"];
+  const LANGS = ["de", "en", "fr", "it"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const page = document.body.dataset.page || "home";
 
@@ -29,6 +29,8 @@
     church: '<path d="M12 2v4M10 4h4M18 22V10l-6-4-6 4v12"/><path d="M2 22h20M10 22v-4a2 2 0 0 1 4 0v4"/>',
     qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
     rotate: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    phoneapp: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
     play: '<polygon points="6 3 20 12 6 21 6 3"/>'
   };
   const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -57,9 +59,7 @@
   function getLang() {
     let l = null;
     try { l = localStorage.getItem("hf-lang"); } catch (e) {}
-    if (LANGS.includes(l)) return l;
-    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-    return LANGS.includes(nav) ? nav : "en";
+    return LANGS.includes(l) ? l : "de";   // German first (the group is based in Switzerland) until the visitor chooses
   }
   let lang = getLang();
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -73,6 +73,7 @@
     if (btn) btn.innerHTML = `${FLAGS[lang]}<span class="lang-code">${lang.toUpperCase()}</span>${icon("chev", "chev")}<span class="sr-only">${t("nav.lang")}</span>`;
     document.querySelectorAll(".lang-menu button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
     renderConcerts();
+    document.dispatchEvent(new CustomEvent("hf:lang"));
   }
   function setLang(l) {
     lang = l;
@@ -104,7 +105,7 @@
       </div>`;
     document.body.prepend(header);
     const skip = document.createElement("a");
-    skip.className = "skip"; skip.href = "#main"; skip.textContent = "Skip to content";
+    skip.className = "skip"; skip.href = "#main"; skip.dataset.i18n = "nav.skip";
     document.body.prepend(skip);
 
     const footer = document.createElement("footer");
@@ -116,7 +117,8 @@
             <p><a href="mailto:${SITE.email}">${icon("mail")} ${SITE.email}</a><br>
                <a href="tel:${SITE.phone.replace(/\s/g, "")}">${icon("phone")} ${SITE.phone}</a></p></div>
           <div><h4 data-i18n="footer.pages"></h4>
-            <ul>${NAV.map(([k, h]) => `<li><a href="${h}" data-i18n="nav.${k}"></a></li>`).join("")}</ul></div>
+            <ul>${NAV.map(([k, h]) => `<li><a href="${h}" data-i18n="nav.${k}"></a></li>`).join("")}
+              <li class="footer-app-item"><button type="button" class="footer-app" data-app-open data-i18n="app.footer"></button></li></ul></div>
           <div><h4 data-i18n="footer.follow"></h4>
             <ul>
               <li><a href="${SITE.spotify}" target="_blank" rel="noopener">${brand.spotify} Spotify</a></li>
@@ -638,5 +640,5 @@
     document.querySelectorAll("[data-spotify-embed]").forEach((f) => (f.src = SITE.spotifyEmbed));
   });
 
-  window.HF = { icon, brand };
+  window.HF = { icon, brand, t, upcoming, locale, lang: () => lang };
 })();

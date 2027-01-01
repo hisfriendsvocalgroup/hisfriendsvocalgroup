@@ -12,7 +12,13 @@ window.SITE = {
   /* Contact-form automation (auto-reply email, Google Sheet, SMS).
      Paste the Google Apps Script web-app link here (see automation/SETUP.md).
      While it is empty, the form uses FormSubmit (no auto-reply). */
-  formEndpoint: "https://script.google.com/macros/s/AKfycby92qXz_4xoycTMlj1vhsxjbPvOOMcK-63oGQcknK6zcHC7M8YnC5PepA4IRAdQUdVh/exec"
+  formEndpoint: "https://script.google.com/macros/s/AKfycby92qXz_4xoycTMlj1vhsxjbPvOOMcK-63oGQcknK6zcHC7M8YnC5PepA4IRAdQUdVh/exec",
+  /* App: email sign-up and "What's new" from the Google Sheet.
+     The Google script for this is live (see APP-SETUP.md). */
+  newsSignup: true,
+  /* App notifications: paste the OneSignal App ID here (see APP-SETUP.md).
+     The App ID may be public. Never put the OneSignal API key here. */
+  oneSignalAppId: "f9a3dcf7-326d-4f0d-9e15-707f44ae28e1"
 };
 
 /* Members, pictured left to right on the CD booklet */
@@ -94,6 +100,22 @@ window.CONCERTS = [
   //   entry: { en: "Free entry – collection", de: "Eintritt frei – Kollekte", fr: "Entrée libre – collecte", it: "Ingresso libero – colletta" },
   //   image: "assets/img/concerts/christmas.jpg",
   //   text: { en: "Short description…", de: "Kurze Beschreibung…", fr: "Brève description…", it: "Breve descrizione…" }
+  // },
+];
+
+/* ----------------------------------------------------------
+   ANNOUNCEMENTS (shown on the News page and under "What's new")
+   New concerts (above) and new announcements are sent to members
+   automatically, about one hour after you upload this file.
+   id: a short name of your choice. Use a new one for every
+   announcement and never change it afterwards.
+   ---------------------------------------------------------- */
+window.NEWS = [
+  // {
+  //   id: "new-song-2027", date: "2027-02-01",
+  //   title: { en: "Our new song is here", de: "Unser neues Lied ist da", fr: "Notre nouvelle chanson est là", it: "Il nostro nuovo brano è arrivato" },
+  //   text: { en: "Short text…", de: "Kurzer Text…", fr: "Bref texte…", it: "Breve testo…" },
+  //   link: "https://…"               // optional
   // },
 ];
 
