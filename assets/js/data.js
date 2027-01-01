@@ -68,6 +68,22 @@ window.CONCERTS = [
     address: "Auf dem Viertel 2, Bad Bergzabern, Germany", timezone: "Europe/Berlin",
     entry: { en: "A warm welcome to all", de: "Herzliche Einladung", fr: "Bienvenue à tous", it: "Siete tutti invitati" },
     image: "assets/img/concerts/bad-bergzabern-2026-12-19.jpg"
+  },
+  {
+    date: "2027-01-09", time: "15:30",
+    title: { en: "Concert with His Friends", de: "Konzert mit His Friends", fr: "Concert avec His Friends", it: "Concerto con His Friends" },
+    venue: "Adventgemeinde Zürich IV",
+    address: "Turnerstrasse 47, Zürich, Switzerland",
+    entry: { en: "Free entry – collection", de: "Eintritt frei – Kollekte", fr: "Entrée libre – collecte", it: "Ingresso libero – colletta" },
+    image: "assets/img/concerts/zurich-2027-01-09.jpg"
+  },
+  {
+    date: "2027-01-16", time: "19:00",
+    title: { en: "Concert with His Friends", de: "Konzert mit His Friends", fr: "Concert avec His Friends", it: "Concerto con His Friends" },
+    venue: "Gemeindezentrum Bogenhofen",
+    address: "Bogenhofen 1, 4963 St. Peter am Hart, Austria", timezone: "Europe/Vienna",
+    entry: { en: "Free entry – collection", de: "Eintritt frei – Kollekte", fr: "Entrée libre – collecte", it: "Ingresso libero – colletta" },
+    image: "assets/img/concerts/bogenhofen-2027-01-16.jpg"
   }
   // ,{
   //   date: "2026-12-20",            // YYYY-MM-DD

@@ -328,7 +328,7 @@
             <span>${icon("calendar")}<time datetime="${c.date}T${c.time || "00:00"}">${weekday}, ${d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })}${c.time ? " · " + c.time : ""}</time></span>
           </div>
           <div class="meta">
-            <span>${icon("pin")}${c.venue}${c.address && !c.address.startsWith(c.venue) ? " · " + c.address.replace(/, (Switzerland|Germany)$/, "") : ""}</span>
+            <span>${icon("pin")}${c.venue}${c.address && !c.address.startsWith(c.venue) ? " · " + c.address.replace(/, (Switzerland|Germany|Austria)$/, "") : ""}</span>
           </div>
           ${c.entry ? `<div class="meta"><span>${icon("ticket")}${pick(c.entry)}</span></div>` : ""}
           ${c.text ? `<p>${pick(c.text)}</p>` : ""}
