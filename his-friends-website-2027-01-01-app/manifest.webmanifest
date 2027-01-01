@@ -1,0 +1,16 @@
+{
+  "name": "His Friends Vocal Group",
+  "short_name": "His Friends",
+  "description": "Concert dates, news and music from His Friends Vocal Group.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070E1A",
+  "theme_color": "#0D1828",
+  "categories": ["music", "events"],
+  "icons": [
+    { "src": "assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
